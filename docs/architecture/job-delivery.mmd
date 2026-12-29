@@ -1,0 +1,16 @@
+flowchart TD
+  P[POST generate] --> L[Lock user]
+  L --> I{Existing key?}
+  I -->|yes| R[Return ID or conflict]
+  I -->|no| H[Check balance and commit reservation with job]
+  H --> A[202 job ID]
+  H --> D[Poll due rows]
+  D --> Q{Publish}
+  Q -->|error or lease expiry| D
+  Q -->|Redis| C[Claim pending row]
+  C --> S[Sleep 30 to 90 seconds]
+  S --> F{Current attempt?}
+  F -->|no| X[Ignore stale delivery]
+  F -->|yes| T[Settle or back off]
+  T -->|retry| D
+  C -->|lease expired| T

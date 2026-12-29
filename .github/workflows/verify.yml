@@ -1,0 +1,44 @@
+name: Verify studio
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  application:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: python3 scripts/setup.py && docker compose config -q
+      - run: cd frontend && npm ci && npm test && npm run build && npm audit --audit-level=high
+      - run: docker compose build api frontend probe
+      - run: docker compose up -d --wait api worker
+      - run: docker compose run --rm --no-deps worker python -m pytest -q -p no:cacheprovider test_studio.py
+      - run: docker compose run --rm --no-deps api python -m pytest -q -p no:cacheprovider test_access.py
+      - run: docker compose up -d --wait dispatch gateway && node scripts/security.cjs
+      - run: docker compose run --rm --no-deps --entrypoint promtool prometheus check rules /etc/prometheus/alerts.yml
+      - run: docker compose run --rm --no-deps -w /etc/prometheus --entrypoint promtool prometheus test rules rule-tests.yml
+      - run: pipx run pip-audit -r backend/requirements.txt
+  secrets:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: docker run --rm -v "$PWD:/repo:ro" zricethezav/gitleaks@sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f git /repo --redact
+  images:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        context: [backend, frontend, infrastructure/probe]
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t studio-ci ${{ matrix.context }}
+      - run: docker save -o /tmp/image.tar studio-ci
+      - run: docker run --rm -v /tmp/image.tar:/scan.tar:ro aquasec/trivy@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36 image --input /scan.tar --severity HIGH,CRITICAL --exit-code 1 --scanners vuln
+  release-gate:
+    needs: [application, secrets, images]
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo 'Eligible for manual review'

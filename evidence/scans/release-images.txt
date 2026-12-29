@@ -1,0 +1,8 @@
+Docker image ID | running service | matches scanned image
+sha256:c430396ac1090ec788f128d8a4eddc057fd0cb9043fec8b36806aa0a02d9253a | api | yes
+sha256:c430396ac1090ec788f128d8a4eddc057fd0cb9043fec8b36806aa0a02d9253a | worker | yes
+sha256:c430396ac1090ec788f128d8a4eddc057fd0cb9043fec8b36806aa0a02d9253a | dispatch | yes
+sha256:c430396ac1090ec788f128d8a4eddc057fd0cb9043fec8b36806aa0a02d9253a | exporter | yes
+sha256:c430396ac1090ec788f128d8a4eddc057fd0cb9043fec8b36806aa0a02d9253a | provision | yes
+sha256:56f5b1de9a2cf11dcc45d79135991bc55936c07c136b84952447f5b1f4bd7e76 | frontend | yes
+sha256:02986dce38e6dad0d6fc1bc22f69adda4b6b77a4da1fb627d98f5c151318f2df | probe | yes

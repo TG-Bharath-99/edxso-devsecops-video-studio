@@ -1,0 +1,13 @@
+edxso_studio-alertmanager-1 0.15% 16.63MiB / 7.508GiB
+edxso_studio-api-1 0.32% 142.9MiB / 7.508GiB
+edxso_studio-db-1 0.12% 66.66MiB / 7.508GiB
+edxso_studio-dispatch-1 0.29% 51.9MiB / 7.508GiB
+edxso_studio-exporter-1 0.02% 53.19MiB / 7.508GiB
+edxso_studio-frontend-1 0.00% 14.47MiB / 7.508GiB
+edxso_studio-gateway-1 0.00% 87.43MiB / 7.508GiB
+edxso_studio-grafana-1 0.51% 119.5MiB / 7.508GiB
+edxso_studio-probe-1 0.17% 51.77MiB / 7.508GiB
+edxso_studio-prometheus-1 0.48% 51.01MiB / 7.508GiB
+edxso_studio-provision-1 0.00% 41.84MiB / 7.508GiB
+edxso_studio-redis-1 0.79% 12.35MiB / 7.508GiB
+edxso_studio-worker-1 54.87% 116.3MiB / 7.508GiB

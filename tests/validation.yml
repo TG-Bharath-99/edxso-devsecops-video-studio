@@ -1,0 +1,9 @@
+services:
+  gateway:
+    ports: !override ["127.0.0.1:8188:8080"]
+  prometheus:
+    ports: !override ["127.0.0.1:9198:9090"]
+  grafana:
+    ports: !override ["127.0.0.1:3108:3000"]
+  alertmanager:
+    ports: !override ["127.0.0.1:9193:9093"]

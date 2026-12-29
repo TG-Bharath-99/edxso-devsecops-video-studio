@@ -1,0 +1,68 @@
+docker : 2026-12-29T04:40:30Z	INFO	[vuln] Vulnerability scanning is enabled
+At C:\Users\BHARATH\EDXSO-DevSecOps\scripts\scan.ps1:4 char:2
++  docker run --rm -v "${PWD}/.tools:/images:ro" -v edxso_studio_trivy: ...
++  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (2026-12-29T04:4...ning is enabled:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+2026-12-29T04:40:36Z	INFO	Detected OS	family="alpine" version="3.24.4"
+2026-12-29T04:40:36Z	INFO	[alpine] Detecting vulnerabilities...	os_version="3.24" repository="3.24" pkg_num=72
+2026-12-29T04:40:36Z	INFO	Number of language-specific files	num=0
+2026-12-29T04:40:36Z	WARN	Using severities from other vendors for some vulnerabilities. Read
+https://trivy.dev/docs/v0.77/guide/scanner/vulnerability#severity-selection for details.
+
+Report Summary
+
+┌──────────────────────────────────────┬────────┬─────────────────┐
+│                Target                │  Type  │ Vulnerabilities │
+├──────────────────────────────────────┼────────┼─────────────────┤
+│ /images/frontend.tar (alpine 3.24.4) │ alpine │        9        │
+└──────────────────────────────────────┴────────┴─────────────────┘
+Legend:
+- '-': Not scanned
+- '0': Clean (no security findings detected)
+
+
+/images/frontend.tar (alpine 3.24.4)
+====================================
+Total: 9 (HIGH: 9, CRITICAL: 0)
+
+┌───────────────┬─────────────────┬──────────┬────────┬───────────────────┬───────────────┬───────────────────────────────────────────────────────────┐
+│    Library    │  Vulnerability  │ Severity │ Status │ Installed Version │ Fixed Version │                           Title                           │
+├───────────────┼─────────────────┼──────────┼────────┼───────────────────┼───────────────┼───────────────────────────────────────────────────────────┤
+│ busybox       │ CVE-2026-124747 │ HIGH     │ fixed  │ 1.37.0-r31        │ 1.37.0-r35    │ busybox: Heap buffer overflow in wget FTP resume when the │
+│               │                 │          │        │                   │               │ resume offset...                                          │
+│               │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-124747               │
+│               ├─────────────────┤          │        │                   ├───────────────┼───────────────────────────────────────────────────────────┤
+│               │ CVE-2026-140044 │          │        │                   │ 1.37.0-r32    │ busybox: BusyBox: Information disclosure via unconfigured │
+│               │                 │          │        │                   │               │ HTTP daemon document root                                 │
+│               │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-140044               │
+│               ├─────────────────┤          │        │                   ├───────────────┼───────────────────────────────────────────────────────────┤
+│               │ CVE-2026-38754  │          │        │                   │ 1.37.0-r33    │ busybox: Busybox: Denial of Service via heap overflow in  │
+│               │                 │          │        │                   │               │ ifsbreakup() function                                     │
+│               │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-38754                │
+├───────────────┼─────────────────┤          │        │                   ├───────────────┼───────────────────────────────────────────────────────────┤
+│ busybox-binsh │ CVE-2026-124747 │          │        │                   │ 1.37.0-r35    │ busybox: Heap buffer overflow in wget FTP resume when the │
+│               │                 │          │        │                   │               │ resume offset...                                          │
+│               │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-124747               │
+│               ├─────────────────┤          │        │                   ├───────────────┼───────────────────────────────────────────────────────────┤
+│               │ CVE-2026-140044 │          │        │                   │ 1.37.0-r32    │ busybox: BusyBox: Information disclosure via unconfigured │
+│               │                 │          │        │                   │               │ HTTP daemon document root                                 │
+│               │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-140044               │
+│               ├─────────────────┤          │        │                   ├───────────────┼───────────────────────────────────────────────────────────┤
+│               │ CVE-2026-38754  │          │        │                   │ 1.37.0-r33    │ busybox: Busybox: Denial of Service via heap overflow in  │
+│               │                 │          │        │                   │               │ ifsbreakup() function                                     │
+│               │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-38754                │
+├───────────────┼─────────────────┤          │        │                   ├───────────────┼───────────────────────────────────────────────────────────┤
+│ ssl_client    │ CVE-2026-124747 │          │        │                   │ 1.37.0-r35    │ busybox: Heap buffer overflow in wget FTP resume when the │
+│               │                 │          │        │                   │               │ resume offset...                                          │
+│               │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-124747               │
+│               ├─────────────────┤          │        │                   ├───────────────┼───────────────────────────────────────────────────────────┤
+│               │ CVE-2026-140044 │          │        │                   │ 1.37.0-r32    │ busybox: BusyBox: Information disclosure via unconfigured │
+│               │                 │          │        │                   │               │ HTTP daemon document root                                 │
+│               │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-140044               │
+│               ├─────────────────┤          │        │                   ├───────────────┼───────────────────────────────────────────────────────────┤
+│               │ CVE-2026-38754  │          │        │                   │ 1.37.0-r33    │ busybox: Busybox: Denial of Service via heap overflow in  │
+│               │                 │          │        │                   │               │ ifsbreakup() function                                     │
+│               │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-38754                │
+└───────────────┴─────────────────┴──────────┴────────┴───────────────────┴───────────────┴───────────────────────────────────────────────────────────┘

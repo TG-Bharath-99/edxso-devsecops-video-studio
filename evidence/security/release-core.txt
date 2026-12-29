@@ -1,0 +1,16 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.0.3, pluggy-1.7.0 -- /usr/local/bin/python
+rootdir: /app
+plugins: anyio-4.16.0
+collecting ... collected 8 items
+
+test_studio.py::test_isolation PASSED                                    [ 12%]
+test_studio.py::test_concurrency PASSED                                  [ 25%]
+test_studio.py::test_recovery[True] PASSED                               [ 37%]
+test_studio.py::test_recovery[False] PASSED                              [ 50%]
+test_studio.py::test_abandonment PASSED                                  [ 62%]
+test_studio.py::test_validation_and_session PASSED                       [ 75%]
+test_studio.py::test_publish_failure PASSED                              [ 87%]
+test_studio.py::test_login_challenge PASSED                              [100%]
+
+============================== 8 passed in 1.62s ===============================

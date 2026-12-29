@@ -1,0 +1,24 @@
+docker : 2026-12-29T05:24:21Z	INFO	[vuln] Vulnerability scanning is enabled
+At C:\Users\BHARATH\EDXSO-DevSecOps\scripts\scan.ps1:8 char:2
++  docker run --rm -v "${PWD}/.tools/$name.tar`:/image.tar:ro" -v edxso ...
++  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (2026-12-29T05:2...ning is enabled:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+2026-12-29T05:24:35Z	INFO	Detected OS	family="alpine" version="3.23.8"
+2026-12-29T05:24:35Z	INFO	[alpine] Detecting vulnerabilities...	os_version="3.23" repository="3.23" pkg_num=210
+2026-12-29T05:24:35Z	INFO	Number of language-specific files	num=1
+2026-12-29T05:24:35Z	INFO	[node-pkg] Detecting vulnerabilities...
+
+Report Summary
+
+┌───────────────────────────────────────────────┬──────────┬─────────────────┐
+│                    Target                     │   Type   │ Vulnerabilities │
+├───────────────────────────────────────────────┼──────────┼─────────────────┤
+│ /image.tar (alpine 3.23.8)                    │  alpine  │        0        │
+├───────────────────────────────────────────────┼──────────┼─────────────────┤
+│ app/node_modules/playwright-core/package.json │ node-pkg │        0        │
+└───────────────────────────────────────────────┴──────────┴─────────────────┘
+Legend:
+- '-': Not scanned
+- '0': Clean (no security findings detected)

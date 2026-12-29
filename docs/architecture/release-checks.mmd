@@ -1,0 +1,8 @@
+flowchart LR
+  Push --> Tests[Compose validation and app tests]
+  Push --> Secrets[Gitleaks]
+  Push --> Images[Three builds and Trivy]
+  Tests --> Packages[npm audit and pip-audit]
+  Packages & Secrets & Images --> Gate{All pass?}
+  Gate -->|yes| Review[Manual release review]
+  Gate -->|no| Block[Fix and rerun]

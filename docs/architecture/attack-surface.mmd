@@ -1,0 +1,12 @@
+flowchart LR
+  Guest --> Home[Static assets and login]
+  Guest --> Register
+  Member --> Generate & Jobs & Logout
+  Jobs --> Retry & Artifact & Preview & Ledger
+  Monitor --> Member & Role[Monitor check]
+  Operator --> Dashboards[Local monitoring ports]
+  Generate --> SQL[Private database]
+  Generate --> Redis[Private queue]
+  Artifact --> SQL
+  Preview --> SQL
+  Preview --> WebM[Private sample clip]

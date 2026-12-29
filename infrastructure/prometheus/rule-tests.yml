@@ -1,0 +1,58 @@
+rule_files: [alerts.yml]
+evaluation_interval: 10s
+tests:
+  - interval: 10s
+    input_series:
+      - series: 'studio_requests_total{code="200"}'
+        values: '0+50x14'
+      - series: 'studio_requests_total{code="500"}'
+        values: '0+10x14'
+      - series: 'studio_requests_total{code="403"}'
+        values: '0+2x14'
+    alert_rule_test:
+      - eval_time: 2m
+        alertname: TrafficBurst
+        exp_alerts:
+          - exp_labels: {}
+            exp_annotations:
+              summary: Check client activity and throttling
+      - eval_time: 2m
+        alertname: ApiFailure
+        exp_alerts:
+          - exp_labels: {}
+            exp_annotations:
+              summary: Inspect request IDs and DB
+      - eval_time: 2m
+        alertname: DeniedBurst
+        exp_alerts:
+          - exp_labels: {}
+            exp_annotations:
+              summary: Review denied sessions
+  - interval: 10s
+    input_series:
+      - series: 'studio_worker'
+        values: '0x14'
+      - series: 'studio_journey'
+        values: '0x14'
+      - series: 'studio_jobs{state="pending"}'
+        values: '26x14'
+    alert_rule_test:
+      - eval_time: 2m
+        alertname: JourneyBroken
+        exp_alerts:
+          - exp_labels: {}
+            exp_annotations:
+              summary: Check browser network and roll back frontend
+      - eval_time: 2m
+        alertname: WorkerDown
+        exp_alerts:
+          - exp_labels: {}
+            exp_annotations:
+              summary: Check Celery and Redis
+      - eval_time: 2m
+        alertname: QueueBacklog
+        exp_alerts:
+          - exp_labels:
+              state: pending
+            exp_annotations:
+              summary: Check oldest reservation and worker capacity

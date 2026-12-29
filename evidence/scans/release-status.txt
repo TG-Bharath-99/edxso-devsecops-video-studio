@@ -1,0 +1,3 @@
+api Trivy status 0
+frontend Trivy status 0
+probe Trivy status 0

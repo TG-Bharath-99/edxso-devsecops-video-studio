@@ -1,0 +1,11 @@
+assignment*.pdf
+.env*
+!.env.example
+node_modules/
+dist/
+__pycache__/
+*.log
+.pytest_cache/
+*.pem
+*.key
+.tools/

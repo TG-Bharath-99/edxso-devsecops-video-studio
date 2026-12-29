@@ -1,0 +1,26 @@
+flowchart TB
+  subgraph host[Loopback only]
+    Browser
+    Operator
+  end
+  subgraph edge[Edge network]
+    WAF --> Static[Static Nginx proxy]
+  end
+  Browser -->|8088| WAF
+  Static -->|cookie and custom header| API
+  subgraph private[Internal data network]
+    API -->|web role and scoped UUID| SQL[(RLS and ledger)]
+    API -->|revocation and limits| Redis
+    Worker -->|runner| SQL
+    Dispatcher --> Redis --> Worker
+    Maintenance -->|runner| SQL
+  end
+  subgraph observe[Observation network]
+    Grafana --> Prometheus --> Alertmanager
+    Prometheus --> Probe
+    Prometheus --> Exporter
+  end
+  Operator --> Grafana & Prometheus & Alertmanager
+  Probe --> WAF
+  Prometheus --> API
+  Exporter --> SQL

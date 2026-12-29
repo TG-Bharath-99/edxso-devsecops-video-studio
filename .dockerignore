@@ -1,0 +1,7 @@
+.git
+.env*
+assignment*.pdf
+.tools
+evidence
+**/node_modules
+**/__pycache__

@@ -1,0 +1,18 @@
+@import "tailwindcss";
+body{background:radial-gradient(ellipse at 10% 20%,#242047,transparent 55%),#0d0e16;color:#faf9ff;font-family:system-ui;min-height:100vh}
+form,article{background:#191a26;border:1px solid #353645;padding:clamp(20px,3vw,36px);border-radius:22px;overflow-wrap:anywhere}
+h1{font-size:clamp(46px,6vw,80px);font-weight:650;line-height:1.05;letter-spacing:-.06em;margin:20px 0}
+h2{font-size:24px;font-weight:600;margin:6px 0 22px;letter-spacing:-.04em}
+p,label,.ghost{color:#bcbcd0;font-size:15px}
+p{margin:7px 0}
+em,b,a,small{color:#b8a5ff}
+small{font-size:11px;letter-spacing:.2em}
+input,textarea{display:block;background:#10111a;padding:14px;border:1px solid #38394b;border-radius:10px;width:100%;margin:8px 0 20px;color:white}
+button{background:#bfafff;color:#18132b;font-weight:650;width:100%;padding:13px;border-radius:12px;cursor:pointer}
+button:hover{filter:brightness(1.15)}
+button:disabled{opacity:.5}
+.ghost{background:transparent}
+header button{width:auto}
+progress{accent-color:#b8a5ff;width:100%}
+
+.preview-toggle{width:auto;padding:8px 16px;font-size:14px}

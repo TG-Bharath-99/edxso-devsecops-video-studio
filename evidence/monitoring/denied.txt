@@ -1,0 +1,2 @@
+Presence only. Already active when sampled. No detection time inferred.
+Twelve anonymous job-history reads at 2026-12-29T10:23:36.8843234+05:30. DeniedBurst received by Alertmanager at 2026-12-29T10:23:37.4218119+05:30.

@@ -1,0 +1,31 @@
+BEGIN
+ version_num
+-------------
+ 002
+(1 row)
+
+  status   | attempt | count
+-----------+---------+-------
+ completed |       1 |   112
+ completed |       2 |    11
+ completed |       3 |     5
+ failed    |       0 |     5
+ failed    |       3 |    10
+(5 rows)
+
+ hold_mismatches
+-----------------
+               0
+(1 row)
+
+ settlement_mismatches
+-----------------------
+                     0
+(1 row)
+
+ balance_mismatches
+--------------------
+                  0
+(1 row)
+
+COMMIT

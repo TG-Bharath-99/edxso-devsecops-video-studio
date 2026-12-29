@@ -1,0 +1,101 @@
+{
+  "requests": [
+    [
+      200,
+      "/"
+    ],
+    [
+      200,
+      "/assets/index-CesYXuTZ.css"
+    ],
+    [
+      200,
+      "/assets/index-CoDUjAwL.js"
+    ],
+    [
+      401,
+      "/api/jobs"
+    ],
+    [
+      200,
+      "/api/register"
+    ],
+    [
+      200,
+      "/api/login"
+    ],
+    [
+      200,
+      "/api/jobs"
+    ],
+    [
+      202,
+      "/api/generate"
+    ],
+    [
+      200,
+      "/api/jobs"
+    ],
+    [
+      200,
+      "/assets/index-CoDUjAwL.js"
+    ],
+    [
+      200,
+      "/api/jobs"
+    ],
+    [
+      200,
+      "/api/jobs"
+    ],
+    [
+      200,
+      "/api/jobs"
+    ],
+    [
+      200,
+      "/api/jobs"
+    ],
+    [
+      200,
+      "/api/jobs"
+    ],
+    [
+      200,
+      "/api/jobs"
+    ],
+    [
+      200,
+      "/api/jobs"
+    ],
+    [
+      200,
+      "/api/jobs"
+    ],
+    [
+      200,
+      "/api/jobs/9629ad0b-0852-4d61-bb14-42e051c07f09/artifact"
+    ],
+    [
+      206,
+      "/api/jobs/9629ad0b-0852-4d61-bb14-42e051c07f09/preview"
+    ],
+    [
+      200,
+      "/api/logout"
+    ],
+    [
+      401,
+      "/api/jobs"
+    ]
+  ],
+  "bundleBytes": 227991,
+  "flagMatches": 0,
+  "httpOnly": true,
+  "preview": {
+    "duration": 6,
+    "secondsPlayed": 1.0223,
+    "width": 960,
+    "height": 540
+  }
+}

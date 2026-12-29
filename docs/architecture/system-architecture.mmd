@@ -1,0 +1,16 @@
+flowchart LR
+  U[Browser] --> W[Nginx + ModSecurity CRS]
+  W --> F[React and Nginx]
+  F -->|/api/| A[FastAPI]
+  A --> D[(PostgreSQL)]
+  A --> R[(Redis)]
+  D -->|pending rows| S[Dispatcher]
+  S --> R
+  R --> C[Celery threads]
+  C -->|settle| D
+  B[Browser probe] --> W
+  G[Grafana] --> P[Prometheus]
+  P --> B & A & E[Exporter]
+  E --> D & C
+  P --> M[Alertmanager]
+  T[Probe maintenance] --> D

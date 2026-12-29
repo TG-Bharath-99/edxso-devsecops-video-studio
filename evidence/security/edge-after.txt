@@ -1,0 +1,4 @@
+anonymous 401 CSP default-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'
+declared automation 403
+CRS scanner user-agent fixture 403
+bounded read burst { '200': 45, '429': 1 }

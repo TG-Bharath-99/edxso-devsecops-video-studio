@@ -1,0 +1,8 @@
+flowchart LR
+  B[10 available] -->|lock and reserve| H[9 available and 1 held]
+  H -->|success| C[9 available and 0 held]
+  H -->|retryable| H
+  H -->|expired or failed| R[10 available and 0 held]
+  R -->|manual retry gets new job| H
+  C -.->|disputed historical debit| V[Manual review]
+  V -.->|proposed incident process| J[Unique compensating entry]

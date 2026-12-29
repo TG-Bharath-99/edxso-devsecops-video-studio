@@ -1,0 +1,135 @@
+name: edxso_studio
+x-app: &app
+  image: edxso_studio-api
+  build: backend
+  networks: [private]
+  restart: unless-stopped
+  depends_on:
+    migrate: {condition: service_completed_successfully}
+    redis: {condition: service_healthy}
+x-health: &health
+  interval: 10s
+  timeout: 5s
+  retries: 10
+services:
+  exporter:
+    <<: *app
+    command: python exporter.py
+    networks: [private,observe]
+    environment:
+      DB: postgresql+psycopg://runner:${WORKPASS}@db/postgres
+  provision:
+    <<: *app
+    command: python provision.py
+    environment:
+      DB: postgresql+psycopg://runner:${WORKPASS}@db/postgres
+      PROBE: ${PROBE:?}
+  probe:
+    build: infrastructure/probe
+    networks: [edge,observe]
+    restart: unless-stopped
+    depends_on: [gateway,provision]
+    environment:
+      PROBE: ${PROBE:?}
+  prometheus:
+    image: prom/prometheus:v3.8.1
+    networks: [observe]
+    volumes: ["./infrastructure/prometheus:/etc/prometheus:ro","metrics:/prometheus"]
+    ports: ["127.0.0.1:9098:9090"]
+  alertmanager:
+    image: prom/alertmanager:v0.30.0
+    networks: [observe]
+    volumes: ["./infrastructure/alertmanager:/etc/alertmanager:ro"]
+    ports: ["127.0.0.1:9093:9093"]
+  grafana:
+    image: grafana/grafana:12.3.2
+    networks: [observe]
+    volumes: ["./infrastructure/grafana:/etc/grafana/provisioning:ro","./infrastructure/dashboard:/dashboards:ro","charts:/var/lib/grafana"]
+    ports: ["127.0.0.1:3008:3000"]
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA:?}
+      GF_ANALYTICS_REPORTING_ENABLED: "false"
+      GF_ANALYTICS_CHECK_FOR_UPDATES: "false"
+  frontend:
+    build: frontend
+    networks: [edge]
+    depends_on:
+      api: {condition: service_healthy}
+    healthcheck:
+      <<: *health
+      test: ["CMD","wget","-qO-","http://127.0.0.1/"]
+  gateway:
+    image: owasp/modsecurity-crs@sha256:b30b113eb1a37c16055b200c0a8f107c2698ecca1c8fc9b249516db39b4c67e8
+    ports: ["127.0.0.1:8088:8080"]
+    networks: [edge]
+    depends_on:
+      frontend: {condition: service_healthy}
+    environment:
+      BACKEND: http://frontend
+      MODSEC_RULE_ENGINE: "On"
+      MODSEC_AUDIT_ENGINE: "Off"
+      ACCESSLOG: /dev/null
+      ERRORLOG: /dev/null
+  db:
+    image: postgres:16-alpine
+    networks: [private]
+    environment:
+      POSTGRES_PASSWORD: ${ROOTPASS:?}
+    volumes: [pg:/var/lib/postgresql/data]
+    healthcheck:
+      <<: *health
+      test: ["CMD","pg_isready","-U","postgres"]
+  redis:
+    image: redis:7.4-alpine
+    networks: [private]
+    command: redis-server --appendonly yes
+    volumes: [broker:/data]
+    healthcheck:
+      <<: *health
+      test: ["CMD","redis-cli","ping"]
+  migrate:
+    image: edxso_studio-api
+    networks: [private]
+    depends_on:
+      db: {condition: service_healthy}
+    command: alembic upgrade head
+    environment:
+      DB: postgresql+psycopg://postgres:${ROOTPASS}@db/postgres
+      APIPASS: ${APIPASS:?}
+      WORKPASS: ${WORKPASS:?}
+  api:
+    <<: *app
+    networks: [private, edge, observe]
+    environment:
+      DB: postgresql+psycopg://web:${APIPASS}@db/postgres
+      SIGNING: ${SIGNING:?}
+      HTTPS: ${HTTPS:-0}
+    healthcheck:
+      <<: *health
+      test: ["CMD","python","-c","import urllib.request;urllib.request.urlopen('http://localhost:8000/health')"]
+  worker:
+    <<: *app
+    command: celery -A worker worker -P threads -c ${SLOTS:-12} --without-gossip --without-mingle
+    environment: &runner
+      DB: postgresql+psycopg://runner:${WORKPASS}@db/postgres
+      SECONDS_PER_JOB: ${SECONDS_PER_JOB:-30}
+    healthcheck:
+      <<: *health
+      test: ["CMD-SHELL","celery -A worker inspect ping -t 2 | grep pong"]
+      interval: 30s
+  dispatch:
+    <<: *app
+    command: python worker.py
+    healthcheck:
+      <<: *health
+      test: ["CMD","python","-c","from common import cache;assert cache.get('dispatch')"]
+    environment: *runner
+networks:
+  private: {internal: true}
+  edge: {}
+  observe: {}
+volumes:
+  pg:
+  broker:
+  metrics:
+  charts:

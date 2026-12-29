@@ -1,0 +1,22 @@
+....F..                                                                  [100%]
+=================================== FAILURES ===================================
+_______________________________ test_abandonment _______________________________
+test_studio.py:75: in test_abandonment
+    assert state["jobs"][0]["status"]=="failed"
+E   AssertionError: assert 'pending' == 'failed'
+E
+E     - failed
+E     + pending
+=============================== warnings summary ===============================
+../usr/local/lib/python3.12/site-packages/_pytest/cacheprovider.py:475
+  /usr/local/lib/python3.12/site-packages/_pytest/cacheprovider.py:475: PytestCacheWarning: could not create cache path /app/.pytest_cache/v/cache/nodeids: [Errno 13] Permission denied: '/app/pytest-cache-files-0ry_ftt7'
+    config.cache.set("cache/nodeids", sorted(self.cached_nodeids))
+
+../usr/local/lib/python3.12/site-packages/_pytest/cacheprovider.py:429
+  /usr/local/lib/python3.12/site-packages/_pytest/cacheprovider.py:429: PytestCacheWarning: could not create cache path /app/.pytest_cache/v/cache/lastfailed: [Errno 13] Permission denied: '/app/pytest-cache-files-u7_ds4en'
+    config.cache.set("cache/lastfailed", self.lastfailed)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED test_studio.py::test_abandonment - AssertionError: assert 'pending' ==...
+1 failed, 6 passed, 2 warnings in 1.99s

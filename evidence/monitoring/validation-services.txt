@@ -1,0 +1,14 @@
+alertmanager Up 40 minutes
+api Up 6 minutes (healthy)
+db Up 40 minutes (healthy)
+dispatch Up 6 minutes (healthy)
+exporter Up 6 minutes
+frontend Up 3 minutes (healthy)
+gateway Up 3 minutes (healthy)
+grafana Up 40 minutes
+migrate Exited (0) 15 minutes ago
+probe Up 34 seconds
+prometheus Up 40 minutes
+provision Up 6 minutes
+redis Up 40 minutes (healthy)
+worker Up 6 minutes (healthy)

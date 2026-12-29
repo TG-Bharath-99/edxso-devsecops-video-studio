@@ -1,0 +1,25 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.0.3, pluggy-1.7.0 -- /usr/local/bin/python
+rootdir: /app
+plugins: anyio-4.16.0
+collecting ... collected 7 items
+
+test_studio.py::test_isolation PASSED                                    [ 14%]
+test_studio.py::test_concurrency PASSED                                  [ 28%]
+test_studio.py::test_recovery[True] PASSED                               [ 42%]
+test_studio.py::test_recovery[False] PASSED                              [ 57%]
+test_studio.py::test_abandonment PASSED                                  [ 71%]
+test_studio.py::test_validation_and_session PASSED                       [ 85%]
+test_studio.py::test_publish_failure FAILED                              [100%]
+
+=================================== FAILURES ===================================
+_____________________________ test_publish_failure _____________________________
+test_studio.py:105: in test_publish_failure
+    assert row.status=="pending" and row.retry
+E   AssertionError: assert ('pending' == 'pending'
+E
+E       pending and False)
+E    +  where False = {'status': 'pending', 'retry': False}.retry
+=========================== short test summary info ============================
+FAILED test_studio.py::test_publish_failure - AssertionError: assert ('pendin...
+========================= 1 failed, 6 passed in 2.02s ==========================

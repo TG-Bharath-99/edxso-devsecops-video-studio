@@ -1,0 +1,10 @@
+# Production readiness limits
+
+- Use only fictional inputs and credits. Each successful job unlocks a text receipt and the same prebuilt private WebM sample. No real model, uploads or billing provider are connected. Progress is a state and activity indicator.
+- The database, broker, API, worker and monitoring components each have a single local instance. There is no production HA, backup scheduler, TLS endpoint, external paging, centralized logging, remote secrets manager or practiced disaster restore.
+- Password login has no email verification, password recovery, MFA or device management. No refresh token is issued. Redis revocation is required for logout. A session expires in one hour.
+- The WAF is a signature and traffic control layer. Bot-name matching is illustrative. The single-use arithmetic challenge deters basic scripts only. There is no distributed identity system or prevention of copying authorized output. Proxy IP aggregation can throttle unrelated users. Exposure outside loopback is unsafe.
+- Row-level security relies on trusted verified identity injection. The authentication function and maintenance routine require independent review. The runner can settle multiple tenants. Database superuser credentials belong only to initialization on a fresh 002 deployment. The prior demonstration stack remains on 001.
+- The browser monitor competes for queue capacity and has a local test-browser exception for its HTTP origin. It is a practical availability signal with false positives under load. Authentication alerts also count anonymous session checks. Metrics are aggregate estimates.
+- Celery threads simulate waiting. Process isolation, cooperative cancellation and an external side-effect idempotency key would be required for real inference. Polling and retries imply at-least-once delivery. No promise of exactly-once external execution.
+- Recheck current advisories, repeat a clean CI run, review public artifacts, test a backup restore and remeasure a deployment rollback before a release. Some base images use rolling tags. OS updates can change build results. No dependency finding is waived.

@@ -1,0 +1,7 @@
+flowchart LR
+  A[Job data] --> B[Cross user read] --> C[RLS and owner checks] --> D[release-db and release-core]
+  E[History] --> F[Bulk copying] --> G[Account read limit] --> H[edge-after.txt]
+  I[Build tools] --> J[Dependency exposure] --> K[Patched lockfiles] --> L[npm and pip reports]
+  M[Credits] --> N[Duplicate settlement] --> O[Locks and attempt fencing] --> P[core tests]
+  U[Runtime image] --> V[Bundled vulnerabilities] --> W[Alpine and no installer] --> X[Trivy reports]
+  Q[Availability] --> R[Broken endpoint] --> S[Browser monitor] --> T[timing.txt]

@@ -1,0 +1,8 @@
+flowchart LR
+  Browser[Real UI probe] --> Metrics[Prometheus]
+  Metrics -->|60s failing| Alarm[Alertmanager]
+  Alarm --> Triage[Inspect release and request IDs]
+  Triage --> Contain[Pause rollout and preserve evidence]
+  Contain --> Restore[Restore known good build]
+  Restore --> Verify[Check journey and credits]
+  Verify --> Notify[Update users and review]

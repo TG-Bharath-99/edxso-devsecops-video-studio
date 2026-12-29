@@ -1,0 +1,33 @@
+groups:
+  - name: studio
+    rules:
+      - alert: JourneyBroken
+        expr: studio_journey == 0 or up{instance="probe:9102"} == 0
+        for: 60s
+        annotations:
+          summary: Check browser network and roll back frontend
+      - alert: WorkerDown
+        expr: studio_worker == 0 or up{instance="exporter:9101"} == 0
+        for: 20s
+        annotations:
+          summary: Check Celery and Redis
+      - alert: QueueBacklog
+        expr: studio_jobs{state="pending"} > 25
+        for: 20s
+        annotations:
+          summary: Check oldest reservation and worker capacity
+      - alert: ApiFailure
+        expr: sum(rate(studio_requests_total{code=~"5.."}[2m])) / sum(rate(studio_requests_total[2m])) > 0.05 or up{instance="api:8000"} == 0
+        for: 20s
+        annotations:
+          summary: Inspect request IDs and DB
+      - alert: DeniedBurst
+        expr: sum(increase(studio_requests_total{code=~"401|403"}[2m])) > 8
+        for: 20s
+        annotations:
+          summary: Review denied sessions
+      - alert: TrafficBurst
+        expr: sum(rate(studio_requests_total[1m])) > 4
+        for: 20s
+        annotations:
+          summary: Check client activity and throttling

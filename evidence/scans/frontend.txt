@@ -1,0 +1,21 @@
+docker : 2026-12-29T05:27:52Z	INFO	[vuln] Vulnerability scanning is enabled
+At line:5 char:1
++ docker run --rm -v "${PWD}/.tools/frontend.tar:/image.tar:ro" -v edxs ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (2026-12-29T05:2...ning is enabled:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+2026-12-29T05:27:58Z	INFO	Detected OS	family="alpine" version="3.24.4"
+2026-12-29T05:27:58Z	INFO	[alpine] Detecting vulnerabilities...	os_version="3.24" repository="3.24" pkg_num=72
+2026-12-29T05:27:58Z	INFO	Number of language-specific files	num=0
+
+Report Summary
+
+┌────────────────────────────┬────────┬─────────────────┐
+│           Target           │  Type  │ Vulnerabilities │
+├────────────────────────────┼────────┼─────────────────┤
+│ /image.tar (alpine 3.24.4) │ alpine │        0        │
+└────────────────────────────┴────────┴─────────────────┘
+Legend:
+- '-': Not scanned
+- '0': Clean (no security findings detected)
